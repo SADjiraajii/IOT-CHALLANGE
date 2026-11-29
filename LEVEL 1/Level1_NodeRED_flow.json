@@ -1,0 +1,275 @@
+[
+  {
+    "id": "tab",
+    "type": "tab",
+    "label": "Challenge Level 1",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "brk",
+    "type": "mqtt-broker",
+    "name": "EMQX",
+    "broker": "broker.emqx.io",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "closeTopic": "",
+    "willTopic": ""
+  },
+  {
+    "id": "uitab",
+    "type": "ui_tab",
+    "name": "Challenge L1",
+    "icon": "dashboard",
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "grp",
+    "type": "ui_group",
+    "name": "Kontrol & Monitoring",
+    "tab": "uitab",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "ui_base_cfg",
+    "type": "ui_base",
+    "theme": {
+      "name": "theme-light",
+      "lightTheme": {
+        "default": "#0094CE",
+        "baseColor": "#0094CE",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+        "edited": true,
+        "reset": false
+      },
+      "darkTheme": {
+        "default": "#097479",
+        "baseColor": "#097479",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+        "edited": false
+      },
+      "customTheme": {
+        "name": "Untitled Theme 1",
+        "default": "#4B7930",
+        "baseColor": "#4B7930",
+        "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+      },
+      "themeState": {
+        "base-color": {
+          "default": "#0094CE",
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-titlebar-backgroundColor": {
+          "value": "#0094CE",
+          "edited": false
+        },
+        "page-backgroundColor": {
+          "value": "#fafafa",
+          "edited": false
+        },
+        "page-sidebar-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-textColor": {
+          "value": "#1bbfff",
+          "edited": false
+        },
+        "group-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "group-backgroundColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "widget-textColor": {
+          "value": "#111111",
+          "edited": false
+        },
+        "widget-backgroundColor": {
+          "value": "#0094ce",
+          "edited": false
+        },
+        "widget-borderColor": {
+          "value": "#ffffff",
+          "edited": false
+        },
+        "base-font": {
+          "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+        }
+      },
+      "angularTheme": {
+        "primary": "indigo",
+        "accents": "blue",
+        "warn": "red",
+        "background": "grey",
+        "palette": "light"
+      }
+    },
+    "site": {
+      "name": "Node-RED Dashboard",
+      "hideToolbar": "false",
+      "allowSwipe": "false",
+      "lockMenu": "false",
+      "allowTempTheme": "true",
+      "dateFormat": "DD/MM/YYYY",
+      "sizes": {
+        "sx": 48,
+        "sy": 48,
+        "gx": 6,
+        "gy": 6,
+        "cx": 6,
+        "cy": 6,
+        "px": 0,
+        "py": 0
+      }
+    }
+  },
+  {
+    "id": "in_suhu",
+    "type": "mqtt in",
+    "z": "tab",
+    "name": "Suhu",
+    "topic": "iot/2410010540/sensor/suhu",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "brk",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 130,
+    "wires": [
+      [
+        "gauge"
+      ]
+    ]
+  },
+  {
+    "id": "gauge",
+    "type": "ui_gauge",
+    "z": "tab",
+    "name": "Suhu",
+    "group": "grp",
+    "order": 1,
+    "width": "6",
+    "height": "4",
+    "gtype": "gage",
+    "title": "Suhu",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": 0,
+    "max": "50",
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "30",
+    "seg2": "35",
+    "diff": false,
+    "className": "",
+    "x": 420,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "sw_led",
+    "type": "ui_switch",
+    "z": "tab",
+    "name": "LED",
+    "label": "LED",
+    "tooltip": "",
+    "group": "grp",
+    "order": 2,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "decouple": "false",
+    "topic": "iot/2410010540/aktuator/led",
+    "topicType": "str",
+    "style": "",
+    "onvalue": "ON",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "OFF",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "animate": true,
+    "className": "",
+    "x": 130,
+    "y": 200,
+    "wires": [
+      [
+        "sw_led_out"
+      ]
+    ]
+  },
+  {
+    "id": "sw_led_out",
+    "type": "mqtt out",
+    "z": "tab",
+    "name": "LED",
+    "topic": "iot/2410010540/aktuator/led",
+    "qos": "0",
+    "retain": "false",
+    "broker": "brk",
+    "x": 420,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "in_stled",
+    "type": "mqtt in",
+    "z": "tab",
+    "name": "Status LED",
+    "topic": "iot/2410010540/status/led",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "brk",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 270,
+    "wires": [
+      [
+        "txt_stled"
+      ]
+    ]
+  },
+  {
+    "id": "txt_stled",
+    "type": "ui_text",
+    "z": "tab",
+    "group": "grp",
+    "order": 3,
+    "width": "6",
+    "height": "1",
+    "name": "Status LED",
+    "label": "Status LED",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 420,
+    "y": 270,
+    "wires": []
+  }
+]
